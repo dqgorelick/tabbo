@@ -1,12 +1,13 @@
 "use strict";
 
 import * as utils from "../utils";
+import { initScreenshotPermissions } from "./permissions";
 
 import browser from "webextension-polyfill";
 
 const kIdPrefix = "config-";
 
-const kMapping = {
+const kMapping: Record<string, { name: string; id: string }> = {
   DUPLICATE: {
     name: "Duplicate tab",
     id: "duplicate-tab",
@@ -54,6 +55,8 @@ class CommandSelector {
 }
 
 window.addEventListener("load", async (_) => {
+  await initScreenshotPermissions();
+
   const cmds = await browser.commands.getAll();
   const configurationsElem: HTMLElement = utils.queryOrThrow("#configurations");
 

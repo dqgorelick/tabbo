@@ -1,6 +1,6 @@
 # Architecture
 
-- `src/scripts/`: extension logic — `background/`, `popup/`, `manager/`, `configuration/`, plus `tabbo.ts`, `utils.ts`, `logging.ts`.
+- `src/scripts/`: extension logic — `background/`, `popup/`, `manager/`, `configuration/`, plus `tabbo.ts`, `utils.ts`, `logging.ts`, `permissions.ts`.
 - `src/*.html`: UI pages (`popup`, `manager`, `configuration`, `help`, `instructions`).
 - Manifests: `src/manifest.json` base, plus `src/chrome-manifest.json`, `src/firefox-manifest.json`.
 - `src/styles/`, `src/assets/`, `src/images/`: styling and static assets.
