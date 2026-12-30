@@ -22,7 +22,8 @@ module.exports = {
 		path.resolve(__dirname, '.'),
 	],
 	setupFiles: [
-		"jest-webextension-mock"
+		"jest-webextension-mock",
+		path.resolve(__dirname, 'tests/setup.js'),
 	],
 	testEnvironment: 'jsdom',
 	testMatch: [
@@ -34,7 +35,12 @@ module.exports = {
 	transform: {
 		'^.+\\.ts$': [
 			'ts-jest', {
-				tsconfig: 'tsconfig.json',
+				tsconfig: {
+					...require('./tsconfig.json').compilerOptions,
+					lib: ['es2017', 'DOM'],
+					ignoreDeprecations: '6.0',
+					types: ['jest', 'node'],
+				},
 			}
 		],
 	},

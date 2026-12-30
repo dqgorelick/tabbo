@@ -21,5 +21,6 @@
   "content_scripts": [],
   "background": {},
   "permissions": ["tabs", "activeTab"],
-  "host_permissions": ["<all_urls>"]
+  "host_permissions": ["<all_urls>"],
+  "optional_host_permissions": ["<all_urls>"]
 }

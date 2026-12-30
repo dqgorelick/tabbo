@@ -78,11 +78,24 @@ body {
   margin: 10px 0;
 }
 
+#permissions-container {
+  margin: 25px auto;
+  padding: 20px;
+  max-width: 420px;
+  background-color: base.$color-dark-primary;
+  border-radius: base.$radius;
+}
+
+#screenshots-status {
+  color: base.$color-dark-text-hover;
+}
+
 #save-container {
   margin: 50px auto;
 }
 
-#save {
+#save,
+#enable-screenshots {
   background-color: transparent;
   color: base.$color-accent;
   padding: 10px 30px;

@@ -1,5 +1,7 @@
 "use strict";
 
+import * as logging from "../logging";
+import { hasScreenshotPermission } from "../permissions";
 import * as utils from "../utils";
 
 import browser from "webextension-polyfill";
@@ -90,6 +92,41 @@ export const moveTabToWindow = async (
   await browser.tabs.update(t.id, { active: true, pinned: t.pinned });
 };
 
+export const captureWindowScreenshots = async (
+  windows: browser.Windows.Window[],
+  windowElems: HTMLDivElement[],
+): Promise<void> => {
+  if (
+    typeof browser.tabs.captureVisibleTab !== "function" ||
+    !(await hasScreenshotPermission())
+  ) {
+    return;
+  }
+
+  await Promise.all(
+    windows.map(async (w: browser.Windows.Window, i: number): Promise<void> => {
+      const elem = windowElems[i];
+      if (!elem) {
+        return;
+      }
+
+      try {
+        const screenshot: string = await browser.tabs.captureVisibleTab(w.id, {
+          format: "jpeg",
+          quality: 1,
+        });
+        if (screenshot) {
+          elem.style.backgroundImage = `url(${screenshot})`;
+        }
+      } catch (e) {
+        logging.warning(
+          `Failed to capture screenshot for window ${w.id}: ${e}`,
+        );
+      }
+    }),
+  );
+};
+
 export const main = async (sendTabID: number): Promise<void> => {
   const current: browser.Windows.Window =
     await browser.windows.getLastFocused();
@@ -174,14 +211,5 @@ export const main = async (sendTabID: number): Promise<void> => {
       await moveTabToWindow(windows[index], t);
     });
 
-  windows.forEach(
-    async (w: browser.Windows.Window, i: number): Promise<void> => {
-      console.log(browser.tabs.captureVisibleTab);
-      const screenshot: string = await browser.tabs.captureVisibleTab(w.id, {
-        format: "jpeg",
-        quality: 1,
-      });
-      windowElems[i].style.backgroundImage = `url(${screenshot})`;
-    },
-  );
+  await captureWindowScreenshots(windows, windowElems);
 };
